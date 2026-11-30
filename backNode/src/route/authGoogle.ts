@@ -31,7 +31,7 @@ routerAuthGoogle.get("/auth/google", (req: Request, res: Response) => {
   );
 
   const clientId = process.env.GOOGLE_CLIENT_ID;
-  const redirectUri = (process.env.GOOGLE_REDIRECT_URI || `${process.env.HOST}/auth/google/callback`);
+  const redirectUri = (process.env.GOOGLE_CALLBACK_URL || `${process.env.HOST}/auth/google/callback`);
   const scope = "openid email profile";
 
   const url =
@@ -80,7 +80,7 @@ routerAuthGoogle.get("/auth/google/callback", async (req: Request, res: Response
         code: code as string,
         client_id: process.env.GOOGLE_CLIENT_ID!,
         client_secret: process.env.GOOGLE_CLIENT_SECRET!,
-        redirect_uri: (process.env.GOOGLE_REDIRECT_URI || `${process.env.HOST}/auth/google/callback`),
+        redirect_uri: (process.env.GOOGLE_CALLBACK_URL || `${process.env.HOST}/auth/google/callback`),
         grant_type: "authorization_code",
       }),
       { headers: { "Content-Type": "application/x-www-form-urlencoded" } },

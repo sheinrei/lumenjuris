@@ -11,7 +11,14 @@ import type { Response } from "express";
  * `auth-dialog.html` du complément, avec le JWT dans le fragment d'URL (#),
  * jamais transmis aux serveurs. Cette page le remet au volet via messageParent.
  */
-export const ADDIN_URL = (process.env.ADDIN_URL || "https://localhost:3001").replace(/\/$/, "");
+// Adresse publique du complément (là où est servi auth-dialog.html).
+// Sans ADDIN_URL, on prend la bonne valeur selon l'environnement : l'ancienne
+// valeur par défaut (localhost) renvoyait la fenêtre de connexion de PROD vers
+// localhost, et le jeton n'arrivait jamais au volet.
+export const ADDIN_URL = (
+  process.env.ADDIN_URL ||
+  (process.env.NODE_ENV === "production" ? "https://app.lumenjuris.com/word-addin" : "https://localhost:3001")
+).replace(/\/$/, "");
 
 /** Même jeton que /api/addin/session côté proxy (Bearer, 7 jours). */
 export function signAddinToken(idUser: number, role: string): string {
